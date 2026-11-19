@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Desk · AI chief of staff for Claude Code</title>
+<meta name="description" content="Second Desk turns Claude Code into a chief of staff that remembers correctly, learns from your edits, and never sends without you.">
+<meta property="og:title" content="Second Desk · AI chief of staff for Claude Code">
+<meta property="og:description" content="Memory that stays correct, drafts you approve, and a weekly self-check.">
+<meta property="og:image" content="https://seconddeskhq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f6f4ee;--ink:#1b1b1f;--muted:#606068;--acc:#2f6b4f;--tag:#e8f1eb;--card:#fff;--line:#dedad0}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--ink:#ecebe6;--muted:#a4a4ab;--acc:#7cc4a0;--tag:#1f2b25;--card:#1c1c20;--line:#2c2c31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:28px 0}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--ink);position:relative}
+.logo:before,.logo:after{content:"";position:absolute;left:8px;height:5px;border-radius:3px}
+.logo:before{top:10px;width:18px;background:var(--bg)}.logo:after{top:19px;width:13px;background:#a0c8b4}
+header b{font-size:20px}header nav{margin-left:auto;display:flex;gap:18px}header a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:48px 0 14px;letter-spacing:-.02em}
+.sub{font-size:20px;color:var(--muted);max-width:640px;margin:0 0 26px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}.pills span{background:var(--tag);color:var(--acc);font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.primary{background:var(--ink);color:var(--bg)}.secondary{border:2px solid var(--line);color:var(--ink)}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font:14px/1.9 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap;margin-bottom:72px}
+.facts .m{color:var(--muted)}
+h2{font-size:28px;margin:0 0 20px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:72px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-bottom:72px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--muted);font-weight:600}td.c{text-align:center}
+.faq p{margin:0 0 18px}.faq b{display:block}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px;margin-top:40px}footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true"></div><b>Second Desk</b><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="https://github.com/seconddeskhq/second-desk-lite">GitHub</a></nav></header>
+
+<h1>Your AI chief of staff,<br>inside Claude Code.</h1>
+<p class="sub">Second Desk keeps track of who owes what, drafts in your voice, preps your meetings and tells you each morning what needs you. It remembers correctly, learns from your edits, and never sends without you.</p>
+<div class="pills"><span>Remembers correctly</span><span>Drafts you approve</span><span>Checks itself weekly</span></div>
+<div class="cta"><a class="btn primary" href="https://seconddeskhq.gumroad.com/l/kyimoy">Get Second Desk · $49</a><a class="btn secondary" href="https://github.com/seconddeskhq/second-desk-lite">Try Lite free</a></div>
+
+<div class="facts" aria-label="Example reference facts">
+- Dana wants the weekly update by Thu 5 PM [C] (src: you, 11-15; verified: 11-19)<br>
+<span class="m">- Brightline call Fri Nov 20, 2:00 PM [A] (src: Marcus email 11-13; verified: not checked)</span><br>
+<span class="m">- Q1: Who is the alternative vendor? blocks: renewal recommendation</span>
+</div>
+
+<h2 id="how">How it works</h2>
+<div class="grid">
+<div class="card"><h3>One source of truth</h3><p>Everything it learns goes into one reference. Every fact is tagged confirmed, assumed or question, with where it came from and when it was last checked.</p></div>
+<div class="card"><h3>One writer</h3><p>Sessions and agents only propose changes. A single keeper agent applies them, archives what they replace, and asks you when facts conflict.</p></div>
+<div class="card"><h3>It drafts. You send.</h3><p>Replies are staged in your Outlook thread or Teams chat, unsent. Every send and every change to a shared system waits for your yes.</p></div>
+<div class="card"><h3>It learns from your edits</h3><p>When you send something it drafted, it compares the versions. Edits you make twice become proposed rules you approve.</p></div>
+<div class="card"><h3>A morning brief</h3><p>Each weekday: what's due, replies you owe, drafts that never went out. Verified against your mail before it lists anything.</p></div>
+<div class="card"><h3>It checks itself</h3><p>A weekly drift check answers known-answer questions against your mail, calendar and files. You only hear about it when something's wrong.</p></div>
+</div>
+
+<h2 id="pricing">Lite or full</h2>
+<table>
+<tr><th></th><th>Lite · free</th><th>Second Desk · $49</th></tr>
+<tr><td>Reference template + keeper agent</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Chief of staff, intake, research, writer, quality check</td><td class="c">–</td><td class="c">✓</td></tr>
+<tr><td>Triage, weekly update, deadlines, transcript filing</td><td class="c">–</td><td class="c">✓</td></tr>
+<tr><td>Drafts staged in Outlook and Teams</td><td class="c">–</td><td class="c">✓</td></tr>
+<tr><td>Learning loop + morning brief + weekly drift check</td><td class="c">–</td><td class="c">✓</td></tr>
+<tr><td>Setup guide</td><td class="c">README</td><td class="c">Full guide</td></tr>
+<tr><td>Updates</td><td class="c">–</td><td class="c">12 months</td></tr>
+</table>
+
+<h2>Questions</h2>
+<div class="faq">
+<p><b>Will it send email on its own?</b>No. It drafts and stages. Every send waits for your yes.</p>
+<p><b>Where does my data go?</b>Nowhere new. It's plain text files on your machine, used by your own Claude account and your own connectors.</p>
+<p><b>What do I need?</b>Claude Code on a Pro or Max plan and a mail and calendar connector (built for Microsoft 365; Google Workspace works for everything except the Outlook drafting steps).</p>
+<p><b>Refunds?</b>If it doesn't work for you within 14 days, email for a full refund.</p>
+</div>
+
+<footer>© 2026 Second Desk · <a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a> · Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
+</div>
+</body>
+</html>
