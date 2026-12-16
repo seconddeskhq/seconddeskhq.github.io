@@ -133,6 +133,8 @@ p{margin:0 0 1em;max-width:64ch}
 /* people */
 .person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--rule);padding-top:32px}
 .person h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin:0}
+.face{display:inline-block;margin:0 0 22px;border-radius:50%}.face img{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid var(--rule-strong);filter:saturate(.85)}
+.index h3 a{text-decoration:none;color:var(--ink);transition:color .3s}.index h3 a:hover{color:var(--lamp)}
 .person .role{color:var(--ink-faint);margin:8px 0 0;font-size:15.5px}
 .person .bio p{color:var(--ink-quiet)}
 .person .bio p:first-child{color:var(--ink)}
@@ -271,12 +273,12 @@ footer a{color:var(--ink-quiet);text-underline-offset:4px;text-decoration-color:
 
   <section class="block" id="next" aria-labelledby="h-next">
     <div class="wrap">
-      <h2 id="h-next">Coming up</h2>
+      <h2 id="h-next">Write-ups</h2>
       <ol class="index">
-        <li><h3>What an agent actually is</h3><span class="when">Planned</span><p class="sum">Explained by someone who isn't an engineer.</p></li>
-        <li><h3>Chatbot, Cowork or Claude Code?</h3><span class="when">Planned</span><p class="sum">Which one to use for what kind of work.</p></li>
-        <li><h3>Making agents do what you meant</h3><span class="when">Planned</span><p class="sum">Rules, a shared reference and a review step.</p></li>
-        <li><h3>Open-source models, tested</h3><span class="when">Planned</span><p class="sum">The same setup without a paid model, compared honestly.</p></li>
+        <li><h3><a href="writing/facts-not-in-documents.html">The facts that decide your work aren't in your documents</a></h3><span class="when">Dec 16</span><p class="sum">Four AI setups, one work request. The one handed the obvious files sounded the surest and got it wrong.</p></li>
+        <li><h3><a href="writing/what-an-agent-is.html">What an agent actually is</a></h3><span class="when">Dec 16</span><p class="sum">Explained by someone who isn't an engineer. A chat answers you. An agent does the steps.</p></li>
+        <li><h3><a href="writing/chat-cowork-or-claude-code.html">Chatbot, Cowork or Claude Code?</a></h3><span class="when">Dec 16</span><p class="sum">Three ways to work with Claude, and which one to use for what kind of work.</p></li>
+        <li><h3><a href="writing/agents-do-what-you-meant.html">Making agents do what you meant</a></h3><span class="when">Dec 16</span><p class="sum">Rules, a shared record, one writer and a review step.</p></li>
       </ol>
     </div>
   </section>
@@ -286,11 +288,12 @@ footer a{color:var(--ink-quiet);text-underline-offset:4px;text-decoration-color:
       <h2 id="h-people">Who's at the desk</h2>
       <div class="person">
         <div>
-          <h3>Ali Hayat Lakhani</h3>
+          <a class="face" href="https://www.linkedin.com/in/alihayatlakhani/" aria-label="Ali Lakhani on LinkedIn"><img src="assets/img/ali.jpg" alt="Ali Lakhani" width="120" height="120" loading="lazy"></a>
+          <h3>Ali Lakhani</h3>
           <p class="role">Analyst, P33 Chicago</p>
         </div>
         <div class="bio">
-          <p>By day I work on operations, grants and workforce programs at <a href="https://www.p33chicago.com">P33</a>, the nonprofit working to make Chicago a tier one tech and innovation hub with growth that reaches everyone.</p>
+          <p>By day I work on operations, fundraising and workforce programs at <a href="https://www.p33chicago.com/">P33</a>, an economic development nonprofit on a mission to transform Chicago into a tier one tech and innovation hub driving inclusive economic growth.</p>
           <p>I'm not an engineer. I started using Claude Code to get the admin off my plate and ended up with a small team of agents. Second Desk is where I give them away and write down what I learn.</p>
           <div class="links tight"><a class="quiet" href="https://github.com/seconddeskhq">GitHub</a><a class="quiet" href="https://www.linkedin.com/in/alihayatlakhani/">LinkedIn</a><a class="quiet" href="mailto:getseconddesk@gmail.com">Write to us</a></div>
         </div>
