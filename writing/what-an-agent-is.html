@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an agent actually is · Second Desk</title>
+<meta name="description" content="Explained by someone who isn&#x27;t an engineer. A chat answers you. An agent does the steps.">
+<meta property="og:title" content="What an agent actually is">
+<meta property="og:description" content="Explained by someone who isn&#x27;t an engineer. A chat answers you. An agent does the steps.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seconddeskhq.github.io/writing/what-an-agent-is.html">
+<meta property="og:image" content="https://seconddeskhq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ali Lakhani">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M14.5 3.5l6.5 4-2.6 3.2-6-4.6z' fill='%23e8a24a'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--room:#0d0b09;--desk:#16130f;--ink:#ece4d6;--ink-quiet:#bdb4a5;--ink-faint:#a49c8e;--rule:rgba(236,228,214,.16);--lamp:#e8a24a;
+--display:"Familjen Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--gutter:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{background:var(--room);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle min(70vw,820px) at 30% 0%,rgba(232,162,74,.08),transparent 70%) no-repeat,var(--room);color:var(--ink);font:400 19px/1.65 var(--body)}
+::selection{background:var(--lamp);color:var(--room)}a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+.top{max-width:1280px;margin:0 auto;padding:0 var(--gutter);min-height:84px;display:flex;align-items:center;gap:24px}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1 var(--display);letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font:400 15.5px var(--body);color:var(--ink-quiet)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+article{max-width:720px;margin:0 auto;padding:clamp(48px,10vh,110px) var(--gutter) 0}
+.meta{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 18px}
+h1{font:600 clamp(36px,5.4vw,64px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+.dek{font-size:clamp(19px,1.6vw,22px);color:var(--ink-quiet);margin:0 0 48px}
+h2{font:600 clamp(24px,2.6vw,32px)/1.12 var(--display);letter-spacing:-.02em;margin:56px 0 14px}
+p{margin:0 0 1.1em}ul,ol{margin:0 0 1.2em;padding-left:1.3em}li{margin:0 0 .55em}li::marker{color:var(--ink-faint)}
+strong{font-weight:700;color:var(--ink)}code{font:400 .88em ui-monospace,Menlo,monospace;background:var(--desk);padding:2px 6px;border-radius:4px}
+blockquote{margin:0 0 1.3em;padding:14px 20px;border-left:2px solid var(--lamp);background:var(--desk);color:var(--ink-quiet)}blockquote p{margin:0}
+.tbl{overflow-x:auto;margin:0 0 1.4em}table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}th{font:600 15px var(--display);color:var(--ink-faint);letter-spacing:.01em}
+article a{text-decoration-color:var(--lamp);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.more{max-width:720px;margin:72px auto 0;padding:28px var(--gutter) 0;border-top:1px solid var(--rule)}
+.more h3{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 10px}.more ul{list-style:none;padding:0}.more li{margin:0 0 8px}
+.more a{font:600 19px var(--display);text-decoration:none}.more a:hover{color:var(--lamp)}
+footer{max-width:1280px;margin:0 auto;padding:96px var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../" aria-label="Second Desk home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 22h16" stroke="#ece4d6" stroke-width="1.6" stroke-linecap="round"/><path d="M13 22V12l5-6" stroke="#ece4d6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 3.5l6.5 4-2.6 3.2-6-4.6z" fill="#e8a24a"/></svg> Second Desk</a>
+  <nav aria-label="Main"><a href="../#next">Write-ups</a><a href="https://github.com/seconddeskhq/second-desk">GitHub</a></nav>
+</header>
+<main>
+<article>
+  <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · Ali Lakhani</p>
+  <h1>What an agent actually is</h1>
+  <p class="dek">Explained by someone who isn&#x27;t an engineer. A chat answers you. An agent does the steps.</p>
+<p>Everyone keeps saying "build agents." Most explanations assume you already know what one is. I didn't, and I'm not an engineer, so here's the version I wish someone had given me.</p>
+<h2>A chat answers. An agent does the steps.</h2>
+<p>When you use a chat window, you ask a question, it writes an answer, and then you do the work. You copy the text, open your email, find the thread, paste, fix the parts it got wrong, and send.</p>
+<p>An agent is the same AI, set up to take the steps itself. You give it a goal, and it works out what to do, does it, looks at what happened, and keeps going until the job is done or it needs you.</p>
+<p>Say you ask: "What do I owe people this week?"</p>
+<ul><li><strong>A chat</strong> says something like "Check your email for requests and your calendar for deadlines." True, but now it's your job.</li><li><strong>An agent</strong> searches your email and chat for things people asked of you, checks which ones you already answered, looks at your calendar, and hands you a short list with a link to each item.</li></ul>
+<p>Same AI. The difference is that the agent was allowed to look things up and act.</p>
+<h2>What an agent is made of</h2>
+<p>There's no magic. An agent has four parts, and you can write most of them in plain English.</p>
+<ol><li><strong>Instructions.</strong> A job description, written the way you'd brief a new hire: what it's for, what good work looks like, and what it must never do.</li><li><strong>Tools.</strong> The things it's allowed to use, like your email, calendar, files or a web search. No tool, no access.</li><li><strong>Memory.</strong> Notes it keeps between conversations, so it doesn't start from zero every time.</li><li><strong>A loop.</strong> It tries something, checks the result, and decides the next step. This is the part that makes it an agent rather than a chat.</li></ol>
+<p>The first three are just files and settings. The loop is what the AI provides.</p>
+<h2>Why have more than one</h2>
+<p>Once you have one agent, it's tempting to make it do everything. It works better to split the work, the same way a team does.</p>
+<p>In Second Desk, one agent reads your email and chat, one does research, one writes drafts, one checks drafts before you see them, and one keeps the shared notes accurate. A lead agent decides who does what.</p>
+<p>Each one has a short, focused job description, so it's better at its part. And the checker reads every draft cold, which catches mistakes the writer would miss in its own work.</p>
+<h2>What agents aren't</h2>
+<p>They're not digital employees you can leave alone. They make mistakes, sometimes confidently. They can misread an email or miss something a person would catch.</p>
+<p>That's why the setup matters more than the AI. Good agents show their sources, say when they're guessing, and wait for your yes before anything leaves your hands. In Second Desk, nothing sends, posts or changes until you approve it.</p>
+<h2>The short version</h2>
+<p>An agent is an AI with a job description, some tools, a memory and permission to take steps. A chat gives you text to act on. An agent does the acting and hands you the result to approve.</p>
+<p>If you want to see what that looks like in practice, the Second Desk agents are free and open source on <a href="https://github.com/seconddeskhq/second-desk">GitHub</a>. Every job description is a plain text file you can read.</p>
+</article>
+<aside class="more" aria-label="More write-ups"><h3>More write-ups</h3><ul><li><a href="facts-not-in-documents.html">The facts that decide your work aren&#x27;t in your documents</a></li><li><a href="chat-cowork-or-claude-code.html">Chatbot, Cowork or Claude Code?</a></li><li><a href="agents-do-what-you-meant.html">Making agents do what you meant</a></li></ul></aside>
+</main>
+<footer><span>Made after hours in Chicago.</span><span>Free and open source (MIT)</span><a href="https://github.com/seconddeskhq">GitHub</a><a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a></footer>
+</body>
+</html>

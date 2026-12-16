@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot, Cowork or Claude Code? · Second Desk</title>
+<meta name="description" content="Three ways to work with Claude, and which one to use for what kind of work.">
+<meta property="og:title" content="Chatbot, Cowork or Claude Code?">
+<meta property="og:description" content="Three ways to work with Claude, and which one to use for what kind of work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seconddeskhq.github.io/writing/chat-cowork-or-claude-code.html">
+<meta property="og:image" content="https://seconddeskhq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ali Lakhani">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M14.5 3.5l6.5 4-2.6 3.2-6-4.6z' fill='%23e8a24a'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--room:#0d0b09;--desk:#16130f;--ink:#ece4d6;--ink-quiet:#bdb4a5;--ink-faint:#a49c8e;--rule:rgba(236,228,214,.16);--lamp:#e8a24a;
+--display:"Familjen Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--gutter:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{background:var(--room);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle min(70vw,820px) at 30% 0%,rgba(232,162,74,.08),transparent 70%) no-repeat,var(--room);color:var(--ink);font:400 19px/1.65 var(--body)}
+::selection{background:var(--lamp);color:var(--room)}a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+.top{max-width:1280px;margin:0 auto;padding:0 var(--gutter);min-height:84px;display:flex;align-items:center;gap:24px}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1 var(--display);letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font:400 15.5px var(--body);color:var(--ink-quiet)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+article{max-width:720px;margin:0 auto;padding:clamp(48px,10vh,110px) var(--gutter) 0}
+.meta{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 18px}
+h1{font:600 clamp(36px,5.4vw,64px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+.dek{font-size:clamp(19px,1.6vw,22px);color:var(--ink-quiet);margin:0 0 48px}
+h2{font:600 clamp(24px,2.6vw,32px)/1.12 var(--display);letter-spacing:-.02em;margin:56px 0 14px}
+p{margin:0 0 1.1em}ul,ol{margin:0 0 1.2em;padding-left:1.3em}li{margin:0 0 .55em}li::marker{color:var(--ink-faint)}
+strong{font-weight:700;color:var(--ink)}code{font:400 .88em ui-monospace,Menlo,monospace;background:var(--desk);padding:2px 6px;border-radius:4px}
+blockquote{margin:0 0 1.3em;padding:14px 20px;border-left:2px solid var(--lamp);background:var(--desk);color:var(--ink-quiet)}blockquote p{margin:0}
+.tbl{overflow-x:auto;margin:0 0 1.4em}table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}th{font:600 15px var(--display);color:var(--ink-faint);letter-spacing:.01em}
+article a{text-decoration-color:var(--lamp);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.more{max-width:720px;margin:72px auto 0;padding:28px var(--gutter) 0;border-top:1px solid var(--rule)}
+.more h3{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 10px}.more ul{list-style:none;padding:0}.more li{margin:0 0 8px}
+.more a{font:600 19px var(--display);text-decoration:none}.more a:hover{color:var(--lamp)}
+footer{max-width:1280px;margin:0 auto;padding:96px var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../" aria-label="Second Desk home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 22h16" stroke="#ece4d6" stroke-width="1.6" stroke-linecap="round"/><path d="M13 22V12l5-6" stroke="#ece4d6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 3.5l6.5 4-2.6 3.2-6-4.6z" fill="#e8a24a"/></svg> Second Desk</a>
+  <nav aria-label="Main"><a href="../#next">Write-ups</a><a href="https://github.com/seconddeskhq/second-desk">GitHub</a></nav>
+</header>
+<main>
+<article>
+  <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · Ali Lakhani</p>
+  <h1>Chatbot, Cowork or Claude Code?</h1>
+  <p class="dek">Three ways to work with Claude, and which one to use for what kind of work.</p>
+<p>Claude now comes in a few forms, and the names don't tell you much. The one called "Code" turns out to be useful for a lot more than code. Here's how I think about which to use, as someone who doesn't write software.</p>
+<p>The short answer: use chat for thinking, Cowork for one-off tasks, and Claude Code when you want a setup that keeps working the same way every day.</p>
+<h2>Chat: for thinking and writing</h2>
+<p>The regular Claude chat is where you talk something through. You ask, it answers, and you do the rest.</p>
+<p>It's the right tool when the answer is the whole job: explaining an idea, drafting a paragraph, poking holes in a plan. It's the wrong tool when the job means working through your email or files, because you have to find everything, paste it in, and carry the result back yourself.</p>
+<h2>Cowork: for tasks on your computer</h2>
+<p>Cowork is Claude doing the steps instead of just describing them. You give it a task, like "turn these receipts into an expense report" or "pull the numbers from these files into one spreadsheet," and it works through it with your files and apps, then hands you the result.</p>
+<p>It's built for people who don't code, and you don't need to set anything up. It's the easiest way to try having AI act rather than answer.</p>
+<h2>Claude Code: for a setup you build once</h2>
+<p>Claude Code is the same kind of agent, but you shape how it works. You give it a folder of plain text files: rules it reads every time, job descriptions for different agents, and notes it keeps as it goes. From then on it works by those rules, every day, without you re-explaining them.</p>
+<p>The name says code because programmers use it to build software. But all it really needs is instructions in plain English, which is why it's useful for everyday knowledge work too.</p>
+<p>It asks a bit more of you at the start. You'll install it and point it at a folder. After that, it's the one that remembers how you like things done, because the instructions live in files you can open and edit.</p>
+<h2>Which one to use</h2>
+<ul><li><strong>You want an answer or a draft:</strong> chat.</li><li><strong>You want a task done once, without setup:</strong> Cowork.</li><li><strong>You want the same kind of work done well, week after week, by agents that keep track of your work:</strong> Claude Code.</li></ul>
+<p>All three come with a paid Claude plan, so you can start with the one that fits and move up when you hit its limits. The product names may shift over time; the difference in what each one does is the part worth remembering.</p>
+<h2>Why Second Desk runs on Claude Code</h2>
+<p>Second Desk is meant to keep up with your work, so you never have to brief it. That only works if the rules, the agents and the notes stay put between conversations, and if you can see and change all of it. In Claude Code they're plain files on your computer. You can read exactly what each agent is told to do and what it knows, and fix either one.</p>
+<p>The kit and a setup guide are free on <a href="https://github.com/seconddeskhq/second-desk">GitHub</a>. Most people are running in about 30 minutes.</p>
+</article>
+<aside class="more" aria-label="More write-ups"><h3>More write-ups</h3><ul><li><a href="facts-not-in-documents.html">The facts that decide your work aren&#x27;t in your documents</a></li><li><a href="what-an-agent-is.html">What an agent actually is</a></li><li><a href="agents-do-what-you-meant.html">Making agents do what you meant</a></li></ul></aside>
+</main>
+<footer><span>Made after hours in Chicago.</span><span>Free and open source (MIT)</span><a href="https://github.com/seconddeskhq">GitHub</a><a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a></footer>
+</body>
+</html>

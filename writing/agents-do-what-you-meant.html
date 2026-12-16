@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making agents do what you meant · Second Desk</title>
+<meta name="description" content="Rules, a shared record, one writer and a review step. How Second Desk keeps agents from drifting.">
+<meta property="og:title" content="Making agents do what you meant">
+<meta property="og:description" content="Rules, a shared record, one writer and a review step. How Second Desk keeps agents from drifting.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seconddeskhq.github.io/writing/agents-do-what-you-meant.html">
+<meta property="og:image" content="https://seconddeskhq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ali Lakhani">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M14.5 3.5l6.5 4-2.6 3.2-6-4.6z' fill='%23e8a24a'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--room:#0d0b09;--desk:#16130f;--ink:#ece4d6;--ink-quiet:#bdb4a5;--ink-faint:#a49c8e;--rule:rgba(236,228,214,.16);--lamp:#e8a24a;
+--display:"Familjen Grotesk",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--gutter:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{background:var(--room);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle min(70vw,820px) at 30% 0%,rgba(232,162,74,.08),transparent 70%) no-repeat,var(--room);color:var(--ink);font:400 19px/1.65 var(--body)}
+::selection{background:var(--lamp);color:var(--room)}a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+.top{max-width:1280px;margin:0 auto;padding:0 var(--gutter);min-height:84px;display:flex;align-items:center;gap:24px}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1 var(--display);letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font:400 15.5px var(--body);color:var(--ink-quiet)}.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+article{max-width:720px;margin:0 auto;padding:clamp(48px,10vh,110px) var(--gutter) 0}
+.meta{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 18px}
+h1{font:600 clamp(36px,5.4vw,64px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}
+.dek{font-size:clamp(19px,1.6vw,22px);color:var(--ink-quiet);margin:0 0 48px}
+h2{font:600 clamp(24px,2.6vw,32px)/1.12 var(--display);letter-spacing:-.02em;margin:56px 0 14px}
+p{margin:0 0 1.1em}ul,ol{margin:0 0 1.2em;padding-left:1.3em}li{margin:0 0 .55em}li::marker{color:var(--ink-faint)}
+strong{font-weight:700;color:var(--ink)}code{font:400 .88em ui-monospace,Menlo,monospace;background:var(--desk);padding:2px 6px;border-radius:4px}
+blockquote{margin:0 0 1.3em;padding:14px 20px;border-left:2px solid var(--lamp);background:var(--desk);color:var(--ink-quiet)}blockquote p{margin:0}
+.tbl{overflow-x:auto;margin:0 0 1.4em}table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}th{font:600 15px var(--display);color:var(--ink-faint);letter-spacing:.01em}
+article a{text-decoration-color:var(--lamp);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.more{max-width:720px;margin:72px auto 0;padding:28px var(--gutter) 0;border-top:1px solid var(--rule)}
+.more h3{font:400 15px var(--body);color:var(--ink-faint);margin:0 0 10px}.more ul{list-style:none;padding:0}.more li{margin:0 0 8px}
+.more a{font:600 19px var(--display);text-decoration:none}.more a:hover{color:var(--lamp)}
+footer{max-width:1280px;margin:0 auto;padding:96px var(--gutter) 48px;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../" aria-label="Second Desk home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 22h16" stroke="#ece4d6" stroke-width="1.6" stroke-linecap="round"/><path d="M13 22V12l5-6" stroke="#ece4d6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 3.5l6.5 4-2.6 3.2-6-4.6z" fill="#e8a24a"/></svg> Second Desk</a>
+  <nav aria-label="Main"><a href="../#next">Write-ups</a><a href="https://github.com/seconddeskhq/second-desk">GitHub</a></nav>
+</header>
+<main>
+<article>
+  <p class="meta"><time datetime="2026-12-16">Dec 16, 2026</time> · Ali Lakhani</p>
+  <h1>Making agents do what you meant</h1>
+  <p class="dek">Rules, a shared record, one writer and a review step. How Second Desk keeps agents from drifting.</p>
+<p>The hard part of agents isn't getting them to do something. It's getting them to do what you meant, the same way, every time, without slowly going wrong.</p>
+<p>Left alone, agents forget your preferences, guess when they don't know, and hold onto facts that stopped being true weeks ago. Here's what I set up in Second Desk to stop that. None of it needs code. It's plain text files and a few habits.</p>
+<h2>1. Write the rules down once</h2>
+<p>Every time Second Desk starts, it reads one rules file. That file says what it's for, what it must never do and how to handle common situations, like "never send anything without my yes" or "drafts go to the person who asked, not the whole thread."</p>
+<p>Write it like a note to a capable new hire. Be specific about the things you'd be annoyed to repeat. If you find yourself correcting the same thing twice, it belongs in the rules.</p>
+<h2>2. Keep one shared record, and make it show its work</h2>
+<p>Agents need to know things: who your manager is, when a report is due, what you decided last week. In Second Desk, all of that lives in one set of notes that every agent reads.</p>
+<p>The important part is how each fact is written. Every line says where it came from, when it was last checked, and whether it's confirmed or a guess:</p>
+<blockquote><p>The weekly update is due Thursday at 5 PM. Confirmed. Source: you, in chat. Last checked: this week.</p></blockquote>
+<p>That way an agent can tell a fact from an assumption, and so can you. When something is a guess, it says so instead of sounding sure.</p>
+<h2>3. Let only one agent change the record</h2>
+<p>If every agent can edit the notes, two of them will eventually write different versions of the same fact, and you won't know which is right.</p>
+<p>So in Second Desk, agents only propose changes. They drop a short note in an inbox: what changed and where they learned it. One agent, the keeper, reads the inbox, checks each change, and updates the record. When two facts conflict and it can't tell which is newer, it doesn't pick. It asks you.</p>
+<p>Old facts aren't deleted, they're archived. So you can always ask what you decided last month, and a mistake can be undone.</p>
+<h2>4. Check before anything leaves</h2>
+<p>Before you see a draft, a separate agent reads it cold, the way a careful colleague would. It checks the facts against the record, catches missing details and flags anything that would embarrass you.</p>
+<p>Then you decide. Second Desk drafts and stages, but nothing sends, posts or changes until you say yes.</p>
+<h2>5. Learn from your edits</h2>
+<p>When you send something Second Desk drafted, it compares the draft with what you actually sent. If you keep making the same change, like cutting a hedge or swapping one word for another, it suggests a new rule. You approve it, and the next draft already has it.</p>
+<h2>6. Test it against answers you already know</h2>
+<p>Once a week, Second Desk answers a short list of questions you already know the answers to: when the report is due, who owns what. If an answer has drifted from your mail and files, it tells you what's off before it causes a problem.</p>
+<h2>The pattern</h2>
+<p>Each of these fixes one way agents go wrong:</p>
+<ul><li><strong>They forget:</strong> a rules file they read every time.</li><li><strong>They guess:</strong> facts that show their source and whether they're confirmed.</li><li><strong>They contradict each other:</strong> one writer for the record.</li><li><strong>They make mistakes:</strong> a review step, and your yes before anything goes out.</li><li><strong>They don't improve:</strong> learning from your edits.</li><li><strong>They drift:</strong> a weekly check against known answers.</li></ul>
+<p>All of it is in the Second Desk kit, free on <a href="https://github.com/seconddeskhq/second-desk">GitHub</a>. The rules, the record and every agent's job description are plain text files, so you can read them, copy them and make them your own.</p>
+</article>
+<aside class="more" aria-label="More write-ups"><h3>More write-ups</h3><ul><li><a href="facts-not-in-documents.html">The facts that decide your work aren&#x27;t in your documents</a></li><li><a href="what-an-agent-is.html">What an agent actually is</a></li><li><a href="chat-cowork-or-claude-code.html">Chatbot, Cowork or Claude Code?</a></li></ul></aside>
+</main>
+<footer><span>Made after hours in Chicago.</span><span>Free and open source (MIT)</span><a href="https://github.com/seconddeskhq">GitHub</a><a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a></footer>
+</body>
+</html>
