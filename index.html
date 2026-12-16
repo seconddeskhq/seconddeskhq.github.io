@@ -1,91 +1,352 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Desk · AI chief of staff for Claude Code</title>
-<meta name="description" content="Second Desk turns Claude Code into a chief of staff that remembers correctly, learns from your edits, and never sends without you.">
-<meta property="og:title" content="Second Desk · AI chief of staff for Claude Code">
-<meta property="og:description" content="Memory that stays correct, drafts you approve, and a weekly self-check.">
+<title>Second Desk · Free AI agents that keep up with your work</title>
+<meta name="description" content="Free AI agents that keep up with your work, so you never have to brief them. Open-source Claude Code agents for knowledge work.">
+<meta property="og:title" content="Second Desk · Free AI agents that keep up with your work">
+<meta property="og:description" content="Free AI agents that keep up with your work, so you never have to brief them.">
 <meta property="og:image" content="https://seconddeskhq.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#f6f4ee;--ink:#1b1b1f;--muted:#606068;--acc:#2f6b4f;--tag:#e8f1eb;--card:#fff;--line:#dedad0}
-@media (prefers-color-scheme:dark){:root{--bg:#141416;--ink:#ecebe6;--muted:#a4a4ab;--acc:#7cc4a0;--tag:#1f2b25;--card:#1c1c20;--line:#2c2c31}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;gap:12px;padding:28px 0}
-.logo{width:34px;height:34px;border-radius:8px;background:var(--ink);position:relative}
-.logo:before,.logo:after{content:"";position:absolute;left:8px;height:5px;border-radius:3px}
-.logo:before{top:10px;width:18px;background:var(--bg)}.logo:after{top:19px;width:13px;background:#a0c8b4}
-header b{font-size:20px}header nav{margin-left:auto;display:flex;gap:18px}header a{color:var(--muted);text-decoration:none}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.08;margin:48px 0 14px;letter-spacing:-.02em}
-.sub{font-size:20px;color:var(--muted);max-width:640px;margin:0 0 26px}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}.pills span{background:var(--tag);color:var(--acc);font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
-.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none}
-.primary{background:var(--ink);color:var(--bg)}.secondary{border:2px solid var(--line);color:var(--ink)}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;font:14px/1.9 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap;margin-bottom:72px}
-.facts .m{color:var(--muted)}
-h2{font-size:28px;margin:0 0 20px;letter-spacing:-.01em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:72px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin-bottom:72px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--muted);font-weight:600}td.c{text-align:center}
-.faq p{margin:0 0 18px}.faq b{display:block}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px;margin-top:40px}footer a{color:var(--muted)}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --room:#0d0b09; --room-lit:#1b1814; --desk:#16130f;
+  --ink:#ece4d6; --ink-quiet:#bdb4a5; --ink-faint:#a49c8e;
+  --rule:rgba(236,228,214,.16); --rule-strong:rgba(236,228,214,.32);
+  --lamp:#e8a24a;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gutter:clamp(20px,4vw,56px);
+  --lx:30vw; --ly:62vh; --lr:min(62vw,720px); --dim:200;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--room);transition:background-color .8s var(--ease);color-scheme:dark;scrollbar-color:#3a332b var(--room);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:400 18px/1.6 var(--body);caret-color:var(--lamp);transition:background-color .8s var(--ease)}
+::selection{background:var(--lamp);color:var(--room)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+
+/* the lamp: warm light on the desk, and the room's dark around it */
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),rgba(232,162,74,.13),rgba(232,162,74,.05) 38%,transparent 70%);
+  transition:opacity .8s var(--ease)}
+.shade{position:fixed;inset:0;z-index:30;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#fff 0%,#fff 22%,rgb(var(--dim),var(--dim),var(--dim)) 72%);
+  transition:opacity .8s var(--ease)}
+.lights-on,.lights-on body{background:var(--room-lit)}
+.no-js .switch{display:none}
+.lights-on .glow,.lights-on .shade{opacity:0}
+
+.page{position:relative;z-index:1}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+
+/* top */
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,40px);min-height:84px}
+.mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 19px/1 var(--display);letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font:400 15.5px var(--body);color:var(--ink-quiet)}
+.top nav a{text-decoration:none;transition:color .3s}
+.top nav a:hover{color:var(--ink)}
+.switch{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--rule-strong);color:var(--ink-quiet);font:400 14.5px var(--body);padding:8px 14px 8px 10px;border-radius:999px;cursor:pointer;transition:border-color .3s,color .3s}
+.switch:hover{border-color:var(--ink-quiet);color:var(--ink)}
+.switch .dot{width:10px;height:10px;border-radius:50%;background:transparent;border:1.5px solid currentColor;transition:background-color .4s,border-color .4s}
+.switch[aria-pressed="true"] .dot{background:var(--lamp);border-color:var(--lamp)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;padding:120px 0 clamp(48px,9vh,96px)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter);align-items:end}
+.lead{grid-column:1/span 8}
+h1{font:600 clamp(44px,6.6vw,96px)/.98 var(--display);letter-spacing:-.035em;margin:0 0 28px;max-width:12ch;text-wrap:balance}
+.lead p{font-size:clamp(18px,1.5vw,21px);color:var(--ink-quiet);max-width:46ch;margin:0 0 34px}
+.lead p em{font-style:normal;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 34px}
+.go{display:inline-flex;align-items:center;gap:12px;font:600 clamp(19px,1.6vw,22px)/1 var(--display);letter-spacing:-.01em;text-decoration:none;padding:6px 0 10px;
+  background:linear-gradient(var(--lamp),var(--lamp)) 0 100%/100% 2px no-repeat;transition:gap .5s var(--ease)}
+.go:hover{gap:18px}
+.quiet{font-size:16px;color:var(--ink-quiet);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:6px;text-decoration-thickness:1px;transition:color .3s,text-decoration-color .3s}
+.quiet:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+.inv{grid-column:9/span 4;align-self:end}
+.inventory{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.inventory-title{font:400 14px var(--body);color:var(--ink-faint);margin:0 0 10px;letter-spacing:.01em}
+.inventory li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.inventory b{font:600 17px var(--display);letter-spacing:-.01em;color:var(--ink)}
+.inventory span{color:var(--ink-quiet);text-align:right}
+
+/* sections */
+section.block{padding:clamp(88px,14vh,160px) 0 0}
+h2{font:600 clamp(32px,4vw,56px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 clamp(28px,4vw,48px);max-width:18ch;text-wrap:balance}
+h3{font:600 22px/1.15 var(--display);letter-spacing:-.015em;margin:0 0 6px}
+p{margin:0 0 1em;max-width:64ch}
+
+/* why */
+.truths{display:grid;gap:clamp(28px,4vw,44px);max-width:980px}
+.truths p{font:500 clamp(24px,2.7vw,38px)/1.22 var(--display);letter-spacing:-.02em;color:var(--ink-quiet);margin:0;max-width:30ch}
+.truths p b{font-weight:600;color:var(--ink)}
+.truths p:nth-child(2){margin-left:clamp(0px,12vw,180px)}
+.truths p:nth-child(3){margin-left:clamp(0px,24vw,360px)}
+
+/* route */
+.route{list-style:none;margin:clamp(56px,8vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:0;right:calc(100%/7 - 8px);top:7px;height:1px;background:var(--rule-strong)}
+.route li{position:relative;padding:28px 12px 0 0;font-size:15.5px;color:var(--ink-quiet)}
+.route li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--room);border:1.5px solid var(--ink)}
+.route li.you::before{background:var(--lamp);border-color:var(--lamp)}
+.route b{display:block;font:600 18px/1.2 var(--display);color:var(--ink);letter-spacing:-.01em;margin-bottom:4px}
+.keeper{margin:22px 0 0;padding:16px 0 0;border-top:1px dashed var(--rule-strong);display:flex;gap:16px;align-items:baseline;font-size:15.5px;color:var(--ink-quiet);max-width:none}
+.keeper b{font:600 18px var(--display);color:var(--ink);letter-spacing:-.01em}
+
+/* kit */
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.kit .intro p{font-size:19px;color:var(--ink-quiet)}
+.kit .intro p b{color:var(--ink);font-weight:700}
+.ref{margin:36px 0 0;border:1px solid var(--rule);background:var(--desk)}
+.ref code{display:block;font:400 13.5px/1.75 var(--mono);color:var(--ink);padding:0 20px;white-space:normal;overflow-wrap:anywhere}
+.ref code:first-child{padding-top:18px}
+.ref code.a{color:var(--ink-quiet)}
+.ref figcaption{font:400 13.5px var(--body);color:var(--ink-faint);padding:14px 20px;border-top:1px solid var(--rule);margin-top:16px}
+.caps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.caps li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.caps li p{margin:0;color:var(--ink-quiet);font-size:16.5px}
+.links{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:34px;align-items:baseline}
+.links.tight{margin-top:20px}
+
+/* write-ups */
+.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.index li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.index h3{font-size:clamp(22px,2.2vw,30px);margin:0;color:var(--ink-quiet)}
+.index .when{font:400 14.5px var(--body);color:var(--ink-faint);align-self:center}
+.index .sum{grid-column:1/-1;margin:0;color:var(--ink-quiet);font-size:16px}
+
+/* people */
+.person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--rule);padding-top:32px}
+.person h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin:0}
+.person .role{color:var(--ink-faint);margin:8px 0 0;font-size:15.5px}
+.person .bio p{color:var(--ink-quiet)}
+.person .bio p:first-child{color:var(--ink)}
+
+/* questions */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin:0}
+.qa div{padding:22px 0;border-top:1px solid var(--rule)}
+.qa dt{font:600 19px/1.25 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.qa dd{margin:0;color:var(--ink-quiet);font-size:16.5px}
+
+footer{padding:clamp(96px,16vh,180px) 0 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;border-top:1px solid var(--rule);padding-top:28px;font-size:15px;color:var(--ink-faint)}
+footer .sign{font:600 17px var(--display);color:var(--ink-quiet);margin-right:auto}
+footer a{color:var(--ink-quiet);text-underline-offset:4px;text-decoration-color:var(--rule-strong)}
+
+@media (max-width:1000px){
+  .lead,.inv{grid-column:1/-1}
+  .inv{margin-top:20px}
+  .kit{grid-template-columns:1fr}
+  .person{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:0}
+  .route::before{left:7px;right:auto;top:8px;bottom:24px;width:1px;height:auto}
+  .route li{padding:0 0 22px 36px}
+  .route li::before{top:3px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .top nav{font-size:14.5px;gap:14px}
+  .top nav .wide{display:none}
+  .mark{font-size:17px}
+  .hero{padding-top:104px;min-height:auto}
+  .truths p:nth-child(n){margin-left:0}
+  .qa{grid-template-columns:1fr}
+  .inventory span{font-size:14.5px}
+}
+.mark,.top nav a{white-space:nowrap}
+@media (max-width:420px){
+  .top .wrap{gap:12px}
+  .top nav{gap:12px}
+  .switch{padding:9px}
+  .switch .label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (hover:none),(max-width:640px){:root{--lx:40vw;--ly:30svh;--lr:95vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="logo" aria-hidden="true"></div><b>Second Desk</b><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#affiliates">Affiliates</a><a href="https://github.com/seconddeskhq/second-desk-lite">GitHub</a></nav></header>
+<div class="glow" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
 
-<h1>Your AI chief of staff,<br>inside Claude Code.</h1>
-<p class="sub">Second Desk keeps track of who owes what, drafts in your voice, preps your meetings and tells you each morning what needs you. It remembers correctly, learns from your edits, and never sends without you.</p>
-<div class="pills"><span>Remembers correctly</span><span>Drafts you approve</span><span>Checks itself weekly</span></div>
-<div class="cta"><a class="btn primary" href="https://seconddeskhq.gumroad.com/l/kyimoy">Get Second Desk · $49</a><a class="btn secondary" href="https://github.com/seconddeskhq/second-desk-lite">Try Lite free</a></div>
+<div class="page">
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Second Desk home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 22h16" stroke="#ece4d6" stroke-width="1.6" stroke-linecap="round"/><path d="M13 22V12l5-6" stroke="#ece4d6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 3.5l6.5 4-2.6 3.2-6-4.6z" fill="#e8a24a"/></svg>
+      Second Desk
+    </a>
+    <nav aria-label="Main"><a href="#kit">The kit</a><a class="wide" href="#next">Write-ups</a><a class="wide" href="#people">Who</a><a href="https://github.com/seconddeskhq">GitHub</a></nav>
+    <button class="switch" type="button" aria-pressed="false" aria-label="Lights" id="lights"><span class="dot" aria-hidden="true"></span><span class="label">Lights</span></button>
+  </div>
+</header>
 
-<div class="facts" aria-label="Example reference facts">
-- Dana wants the weekly update by Thu 5 PM [C] (src: you, 11-15; verified: 11-19)<br>
-<span class="m">- Brightline call Fri Nov 20, 2:00 PM [A] (src: Marcus email 11-13; verified: not checked)</span><br>
-<span class="m">- Q1: Who is the alternative vendor? blocks: renewal recommendation</span>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="lead">
+        <h1 id="h1">Free AI agents that keep up with your work.</h1>
+        <p>So you never have to brief them. Open-source Claude Code agents for knowledge work, built <em>at the second desk</em>, after the day job. Take what you need.</p>
+        <div class="actions">
+          <a class="go" href="https://github.com/seconddeskhq/second-desk">Get the kit on GitHub <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="quiet" href="#how">How it works</a>
+          <a class="quiet" href="#people">Who's behind it</a>
+        </div>
+      </div>
+      <div class="inv">
+      <p class="inventory-title">On the desk tonight</p>
+      <ul class="inventory" aria-label="The six agents in the kit">
+        <li><b>Chief of staff</b><span>routes the work</span></li>
+        <li><b>Intake</b><span>reads mail and chat</span></li>
+        <li><b>Research</b><span>finds and checks</span></li>
+        <li><b>Writer</b><span>drafts in your voice</span></li>
+        <li><b>Quality check</b><span>catches what's off</span></li>
+        <li><b>Keeper</b><span>keeps the facts straight</span></li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <h2 id="h-how">The name says code. The useful part is your computer.</h2>
+      <div class="truths">
+        <p>A chat window hands you text to paste. <b>Claude Code does the steps,</b> with your files, mail and calendar.</p>
+        <p>An agent is <b>a job description in plain English,</b> with a few tools and a memory.</p>
+        <p><b>Nothing sends, posts or changes</b> until you say yes.</p>
+      </div>
+      <ol class="route" aria-label="How a request moves through the kit">
+        <li class="you"><b>You ask</b>in plain words</li>
+        <li><b>Chief of staff</b>decides who does what</li>
+        <li><b>Intake</b>pulls what's relevant</li>
+        <li><b>Research</b>fills the gaps</li>
+        <li><b>Writer</b>drafts it</li>
+        <li><b>Quality check</b>reads it cold</li>
+        <li class="you"><b>You send</b>or don't</li>
+      </ol>
+      <p class="keeper"><b>Keeper</b> holds the shared memory every step reads from, and asks you when two facts disagree.</p>
+    </div>
+  </section>
+
+  <section class="block" id="kit" aria-labelledby="h-kit">
+    <div class="wrap kit">
+      <div class="intro">
+        <h2 id="h-kit">The chief of staff kit</h2>
+        <p>Six agents that keep track of who owes what, draft in your voice, prep your meetings and tell you each morning what needs you. <b>Free, MIT licensed,</b> with a demo company so you can try it before pointing it at your own work.</p>
+        <figure class="ref">
+          <code>- Dana wants the weekly update by Thu 5 PM [C] (src: you, 11-15; verified: 11-19)</code>
+          <code class="a">- Brightline call Fri, 2:00 PM [A] (src: Marcus email 11-13; verified: not checked)</code>
+          <code class="a">- Q1: Who is the alternative vendor? blocks: renewal recommendation</code>
+          <figcaption>From the demo company's reference file. Every fact carries its source and the day it was last checked.</figcaption>
+        </figure>
+        <div class="links">
+          <a class="go" href="https://github.com/seconddeskhq/second-desk">Code on GitHub <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="quiet" href="https://github.com/seconddeskhq/second-desk/blob/main/GUIDE.md">Setup guide</a>
+          <a class="quiet" href="https://github.com/seconddeskhq/second-desk/tree/main/.claude/agents">Read the agents</a>
+        </div>
+      </div>
+      <ul class="caps">
+        <li><h3>One source of truth</h3><p>Everything it learns goes into one reference, tagged confirmed, assumed or open.</p></li>
+        <li><h3>One writer</h3><p>Agents only propose changes. A single keeper applies them.</p></li>
+        <li><h3>It drafts, you send</h3><p>Replies wait unsent in your mail thread or chat.</p></li>
+        <li><h3>It learns from your edits</h3><p>Edits you repeat become rules you approve.</p></li>
+        <li><h3>It checks itself</h3><p>A morning brief, and a weekly check of its memory against your mail and files.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="next" aria-labelledby="h-next">
+    <div class="wrap">
+      <h2 id="h-next">Coming up</h2>
+      <ol class="index">
+        <li><h3>What an agent actually is</h3><span class="when">Planned</span><p class="sum">Explained by someone who isn't an engineer.</p></li>
+        <li><h3>Chatbot, Cowork or Claude Code?</h3><span class="when">Planned</span><p class="sum">Which one to use for what kind of work.</p></li>
+        <li><h3>Making agents do what you meant</h3><span class="when">Planned</span><p class="sum">Rules, a shared reference and a review step.</p></li>
+        <li><h3>Open-source models, tested</h3><span class="when">Planned</span><p class="sum">The same setup without a paid model, compared honestly.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="people" aria-labelledby="h-people">
+    <div class="wrap">
+      <h2 id="h-people">Who's at the desk</h2>
+      <div class="person">
+        <div>
+          <h3>Ali Hayat Lakhani</h3>
+          <p class="role">Analyst, P33 Chicago</p>
+        </div>
+        <div class="bio">
+          <p>By day I work on operations, grants and workforce programs at <a href="https://www.p33chicago.com">P33</a>, the nonprofit working to make Chicago a tier one tech and innovation hub with growth that reaches everyone.</p>
+          <p>I'm not an engineer. I started using Claude Code to get the admin off my plate and ended up with a small team of agents. Second Desk is where I give them away and write down what I learn.</p>
+          <div class="links tight"><a class="quiet" href="https://github.com/seconddeskhq">GitHub</a><a class="quiet" href="https://www.linkedin.com/in/alihayatlakhani/">LinkedIn</a><a class="quiet" href="mailto:getseconddesk@gmail.com">Write to us</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-qa">
+    <div class="wrap">
+      <h2 id="h-qa">Questions</h2>
+      <dl class="qa">
+        <div><dt>Is it really free?</dt><dd>Yes. Everything is MIT licensed: use it, change it, share it.</dd></div>
+        <div><dt>Will it send email on its own?</dt><dd>No. It drafts and stages. Every send waits for your yes.</dd></div>
+        <div><dt>Where does my data go?</dt><dd>Nowhere new. It's plain text files on your machine, used by your own Claude account and connectors.</dd></div>
+        <div><dt>What do I need?</dt><dd>Claude Code on a Pro or Max plan. Connectors make it more useful: mail and calendar (Microsoft 365 or Google), chat (Teams or Slack), files (SharePoint, OneDrive or Drive), and a database or CRM (Airtable, Salesforce, Notion).</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sign">Made after hours in Chicago.</span>
+    <span>Free and open source (MIT)</span>
+    <a href="https://github.com/seconddeskhq">GitHub</a>
+    <a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a>
+  </div>
+</footer>
 </div>
 
-<h2 id="how">How it works</h2>
-<div class="grid">
-<div class="card"><h3>One source of truth</h3><p>Everything it learns goes into one reference. Every fact is tagged confirmed, assumed or question, with where it came from and when it was last checked.</p></div>
-<div class="card"><h3>One writer</h3><p>Sessions and agents only propose changes. A single keeper agent applies them, archives what they replace, and asks you when facts conflict.</p></div>
-<div class="card"><h3>It drafts. You send.</h3><p>Replies are staged in your Outlook thread or Teams chat, unsent. Every send and every change to a shared system waits for your yes.</p></div>
-<div class="card"><h3>It learns from your edits</h3><p>When you send something it drafted, it compares the versions. Edits you make twice become proposed rules you approve.</p></div>
-<div class="card"><h3>A morning brief</h3><p>Each weekday: what's due, replies you owe, drafts that never went out. Verified against your mail before it lists anything.</p></div>
-<div class="card"><h3>It checks itself</h3><p>A weekly drift check answers known-answer questions against your mail, calendar and files. You only hear about it when something's wrong.</p></div>
-</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("lights");
+  root.classList.remove("no-js");
+  function setLights(on){
+    root.classList.toggle("lights-on",on);
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    btn.querySelector(".label").textContent=on?"Lights on":"Lights";
+    try{localStorage.setItem("sd-lights",on?"1":"0")}catch(e){}
+  }
+  var saved="0"; try{saved=localStorage.getItem("sd-lights")||"0"}catch(e){}
+  setLights(saved==="1");
+  btn.addEventListener("click",function(){setLights(!root.classList.contains("lights-on"))});
 
-<h2 id="pricing">Lite or full</h2>
-<table>
-<tr><th></th><th>Lite · free</th><th>Second Desk · $49</th></tr>
-<tr><td>Reference template + keeper agent</td><td class="c">✓</td><td class="c">✓</td></tr>
-<tr><td>Chief of staff, intake, research, writer, quality check</td><td class="c">–</td><td class="c">✓</td></tr>
-<tr><td>Triage, weekly update, deadlines, transcript filing</td><td class="c">–</td><td class="c">✓</td></tr>
-<tr><td>Drafts staged in Outlook and Teams</td><td class="c">–</td><td class="c">✓</td></tr>
-<tr><td>Learning loop + morning brief + weekly drift check</td><td class="c">–</td><td class="c">✓</td></tr>
-<tr><td>Setup guide</td><td class="c">README</td><td class="c">Full guide</td></tr>
-<tr><td>Updates</td><td class="c">–</td><td class="c">12 months</td></tr>
-</table>
-
-<h2>Questions</h2>
-<div class="faq">
-<p><b>Will it send email on its own?</b>No. It drafts and stages. Every send waits for your yes.</p>
-<p><b>Where does my data go?</b>Nowhere new. It's plain text files on your machine, used by your own Claude account and your own connectors.</p>
-<p><b>What do I need?</b>Claude Code on a Pro or Max plan and a mail and calendar connector (built for Microsoft 365; Google Workspace works for everything except the Outlook drafting steps).</p>
-<p><b>Refunds?</b>If it doesn't work for you within 14 days, email for a full refund.</p>
-</div>
-
-<h2 id="affiliates">Affiliates</h2>
-<p class="sub" style="font-size:17px">Write about Claude Code, AI workflows or ops? Earn 35% of every Second Desk sale you refer. Sign-up is instant through Gumroad, which tracks referrals and pays you directly.</p>
-<div class="cta"><a class="btn secondary" href="https://seconddeskhq.gumroad.com/affiliates">Become an affiliate</a></div>
-
-<footer>© 2026 Second Desk · <a href="https://seconddeskhq.gumroad.com/affiliates">Affiliates (35%)</a> · <a href="mailto:getseconddesk@gmail.com">getseconddesk@gmail.com</a> · Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</footer>
-</div>
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if(still||!finePointer)return;
+  var tx=innerWidth*.3, ty=innerHeight*.62, x=tx, y=ty, raf=0;
+  function tick(){
+    x+=(tx-x)*.09; y+=(ty-y)*.09;
+    root.style.setProperty("--lx",x.toFixed(1)+"px");
+    root.style.setProperty("--ly",y.toFixed(1)+"px");
+    raf=(Math.abs(tx-x)>.4||Math.abs(ty-y)>.4)?requestAnimationFrame(tick):0;
+  }
+  addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+})();
+</script>
 </body>
 </html>
